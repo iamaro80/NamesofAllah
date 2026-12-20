@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أسماء الله الحسنى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="islamic-pattern" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-ornament" aria-hidden="true">✦</span>
+        <div>
+          <h1 class="site-title">أسماء الله الحسنى</h1>
+          <p class="site-subtitle">فهرس الأسماء والمعاني — اختر اسماً لعرض البطاقة</p>
+        </div>
+      </div>
+
+      <button
+        id="themeToggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="تبديل المظهر الفاتح والداكن"
+        title="تبديل المظهر"
+      >
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+        <span id="themeLabel" class="theme-label">الوضع الداكن</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="controls-bar" aria-label="البحث والتصفية">
+      <div class="search-box">
+        <label for="searchInput" class="sr-only">ابحث عن اسم من أسماء الله الحسنى</label>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="ابحث عن اسم أو معنى (مثال: الرحمن، الرزاق)..."
+          autocomplete="off"
+        />
+        <button id="clearSearch" class="clear-btn" type="button" aria-label="مسح البحث" hidden>
+          ✕
+        </button>
+      </div>
+      <div class="count-pill" aria-live="polite">
+        <span id="visibleCount">0</span> اسم
+      </div>
+    </section>
+
+    <section aria-label="فهرس أسماء الله الحسنى">
+      <div id="namesGrid" class="names-grid"></div>
+      <p id="emptyState" class="empty-state" hidden>
+        لا توجد نتائج مطابقة لبحثك. جرّب كلمة أخرى.
+      </p>
+    </section>
+  </main>
+
+  <!-- Flip Card Modal -->
+  <div
+    id="cardModal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalNameTitle"
+    hidden
+  >
+    <div class="modal-shell">
+      <div class="modal-topbar">
+        <span id="modalIndexBadge" class="modal-badge">#1</span>
+        <button id="closeModal" class="icon-btn" type="button" aria-label="إغلاق البطاقة">
+          ✕
+        </button>
+      </div>
+
+      <div class="flip-scene">
+        <div id="flipCard" class="flip-card" tabindex="0" role="button" aria-label="اقلب البطاقة">
+          <!-- Front Face (Ornamental Cover) -->
+          <div class="card-face card-front">
+            <div class="card-frame">
+              <span class="corner corner-tr" aria-hidden="true"></span>
+              <span class="corner corner-tl" aria-hidden="true"></span>
+              <span class="corner corner-br" aria-hidden="true"></span>
+              <span class="corner corner-bl" aria-hidden="true"></span>
+              <div class="front-emblem" aria-hidden="true">۞</div>
+              <div id="frontName" class="card-name-large">الله</div>
+              <p class="flip-hint">اضغط لقلب البطاقة وعرض المعنى</p>
+            </div>
+          </div>
+
+          <!-- Back Face (Large Name + Meaning Beneath) -->
+          <div class="card-face card-back">
+            <div class="card-frame">
+              <span class="corner corner-tr" aria-hidden="true"></span>
+              <span class="corner corner-tl" aria-hidden="true"></span>
+              <span class="corner corner-br" aria-hidden="true"></span>
+              <span class="corner corner-bl" aria-hidden="true"></span>
+              <h2 id="modalNameTitle" class="card-name-large">الله</h2>
+              <div class="divider" aria-hidden="true">
+                <span></span>
+                <span class="divider-star">✦</span>
+                <span></span>
+              </div>
+              <p id="modalMeaning" class="card-meaning"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="prevBtn" class="nav-btn" type="button">
+          <span aria-hidden="true">→</span>
+          <span>السابق</span>
+        </button>
+        <button id="flipBtn" class="flip-btn" type="button">
+          اقلب البطاقة
+        </button>
+        <button id="nextBtn" class="nav-btn" type="button">
+          <span>التالي</span>
+          <span aria-hidden="true">←</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>أسماء الله الحسنى — تصميم بسيط ومشرق للذكر والتدبر</p>
+    </div>
+  </footer>
+
+  <script src="data/names.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
