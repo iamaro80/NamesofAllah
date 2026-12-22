@@ -38,6 +38,25 @@ html[data-theme="dark"] {
   --backdrop: rgba(2, 10, 8, 0.78);
 }
 
+/* Quran.com Dark Mode */
+html[data-theme="quran-dark"] {
+  --bg: #1f2125;
+  --bg-elevated: #16151a;
+  --bg-soft: #343a40;
+  --text: #ffffff;
+  --text-muted: #dee2e6;
+  --accent: #e2af56;
+  --accent-strong: #c9973e;
+  --gold: #e2af56;
+  --gold-soft: rgba(226, 175, 86, 0.14);
+  --border: #464b50;
+  --border-strong: #e2af56;
+  --shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+  --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.42);
+  --pattern-color: rgba(226, 175, 86, 0.035);
+  --backdrop: rgba(0, 0, 0, 0.8);
+}
+
 *,
 *::before,
 *::after {
@@ -139,35 +158,64 @@ body {
   color: var(--text-muted);
 }
 
-/* Theme Toggle */
-.theme-toggle {
+/* Theme Switcher (3-way) */
+.theme-switcher {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 0.95rem;
+  gap: 0.25rem;
+  padding: 0.25rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--bg-elevated);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
   box-shadow: var(--shadow);
-  transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.theme-toggle:hover {
-  transform: translateY(-1px);
+.theme-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-option:hover {
+  color: var(--text);
+  background: var(--bg-soft);
+}
+
+.theme-option[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+html[data-theme="quran-dark"] .theme-option[aria-pressed="true"],
+html[data-theme="quran-dark"] .flip-btn {
+  color: #00163d;
+}
+
+html[data-theme="quran-dark"] .site-header {
+  background: rgba(22, 21, 26, 0.94);
+}
+
+html[data-theme="quran-dark"] .index-card:hover,
+html[data-theme="quran-dark"] .index-card:focus-visible {
+  background: var(--bg-soft);
   border-color: var(--gold);
 }
 
-html[data-theme="light"] .theme-icon-sun {
-  display: none;
-}
-
-html[data-theme="dark"] .theme-icon-moon {
-  display: none;
+html[data-theme="quran-dark"] .index-card:hover .index-number,
+html[data-theme="quran-dark"] .index-card:focus-visible .index-number {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1f2125;
 }
 
 /* Main & Controls */

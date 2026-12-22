@@ -25,17 +25,38 @@
         </div>
       </div>
 
-      <button
-        id="themeToggle"
-        class="theme-toggle"
-        type="button"
-        aria-label="تبديل المظهر الفاتح والداكن"
-        title="تبديل المظهر"
-      >
-        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
-        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
-        <span id="themeLabel" class="theme-label">الوضع الداكن</span>
-      </button>
+      <div class="theme-switcher" role="group" aria-label="اختيار المظهر">
+        <button
+          class="theme-option"
+          type="button"
+          data-theme-value="light"
+          aria-pressed="true"
+          title="المظهر الفاتح"
+        >
+          <span aria-hidden="true">☀</span>
+          <span>فاتح</span>
+        </button>
+        <button
+          class="theme-option"
+          type="button"
+          data-theme-value="dark"
+          aria-pressed="false"
+          title="المظهر الداكن الزمردي"
+        >
+          <span aria-hidden="true">☾</span>
+          <span>داكن</span>
+        </button>
+        <button
+          class="theme-option"
+          type="button"
+          data-theme-value="quran-dark"
+          aria-pressed="false"
+          title="مظهر داكن مستوحى من Quran.com"
+        >
+          <span aria-hidden="true">۞</span>
+          <span>داكن القرآن</span>
+        </button>
+      </div>
     </div>
   </header>
 

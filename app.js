@@ -2,8 +2,8 @@
   const names = Array.isArray(window.NAMES_OF_ALLAH) ? window.NAMES_OF_ALLAH : [];
 
   const root = document.documentElement;
-  const themeToggle = document.getElementById("themeToggle");
-  const themeLabel = document.getElementById("themeLabel");
+  const themeButtons = document.querySelectorAll(".theme-option");
+  const VALID_THEMES = ["light", "dark", "quran-dark"];
   const searchInput = document.getElementById("searchInput");
   const clearSearch = document.getElementById("clearSearch");
   const visibleCount = document.getElementById("visibleCount");
@@ -36,14 +36,20 @@
   }
 
   function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    localStorage.setItem("names-theme", theme);
-    themeLabel.textContent = theme === "dark" ? "الوضع الفاتح" : "الوضع الداكن";
+    const safeTheme = VALID_THEMES.includes(theme) ? theme : "light";
+    root.setAttribute("data-theme", safeTheme);
+    localStorage.setItem("names-theme", safeTheme);
+    themeButtons.forEach((btn) => {
+      btn.setAttribute(
+        "aria-pressed",
+        String(btn.getAttribute("data-theme-value") === safeTheme)
+      );
+    });
   }
 
   function initTheme() {
     const saved = localStorage.getItem("names-theme");
-    applyTheme(saved === "dark" ? "dark" : "light");
+    applyTheme(VALID_THEMES.includes(saved) ? saved : "light");
   }
 
   function renderGrid(list) {
@@ -149,9 +155,10 @@
     renderGrid(filteredNames);
   }
 
-  themeToggle.addEventListener("click", () => {
-    const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    applyTheme(current === "dark" ? "light" : "dark");
+  themeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyTheme(btn.getAttribute("data-theme-value"));
+    });
   });
 
   searchInput.addEventListener("input", handleSearch);
