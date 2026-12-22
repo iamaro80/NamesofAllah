@@ -16,6 +16,9 @@
   const frontName = document.getElementById("frontName");
   const modalNameTitle = document.getElementById("modalNameTitle");
   const modalMeaning = document.getElementById("modalMeaning");
+  const modalVerse = document.getElementById("modalVerse");
+  const modalVerseText = document.getElementById("modalVerseText");
+  const modalVerseRef = document.getElementById("modalVerseRef");
   const closeModal = document.getElementById("closeModal");
   const prevBtn = document.getElementById("prevBtn");
   const nextBtn = document.getElementById("nextBtn");
@@ -85,6 +88,14 @@
     frontName.textContent = item.name;
     modalNameTitle.textContent = item.name;
     modalMeaning.textContent = item.meaning;
+    document.querySelectorAll(".card-frame").forEach((f) => { f.scrollTop = 0; });
+
+    const verse = Array.isArray(item.verses) && item.verses.length ? item.verses[0] : null;
+    modalVerse.hidden = !verse;
+    if (verse) {
+      modalVerseText.textContent = `﴿ ${verse.text} ﴾`;
+      modalVerseRef.textContent = `سورة ${verse.surah} — الآية ${verse.ayah}`;
+    }
 
     prevBtn.disabled = activeIndex <= 0;
     nextBtn.disabled = activeIndex >= filteredNames.length - 1;

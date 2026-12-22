@@ -21,6 +21,7 @@
 }
 
 html[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #081512;
   --bg-elevated: #0f241f;
   --bg-soft: #152f28;
@@ -433,7 +434,7 @@ html[data-theme="quran-dark"] .index-card:focus-visible .index-number {
 .flip-card {
   position: relative;
   width: 100%;
-  min-height: 360px;
+  min-height: 460px;
   transform-style: preserve-3d;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
@@ -473,9 +474,11 @@ html[data-theme="quran-dark"] .index-card:focus-visible .index-number {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   text-align: center;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
 }
 
 .corner {
@@ -539,6 +542,33 @@ html[data-theme="quran-dark"] .index-card:focus-visible .index-number {
   line-height: 1.85;
   color: var(--text);
   max-width: 44ch;
+}
+
+.card-verse {
+  margin: 1.1rem 0 0;
+  padding: 0.9rem 1rem;
+  width: 100%;
+  border-radius: 14px;
+  background: var(--gold-soft);
+  border: 1px solid var(--border);
+}
+
+.card-verse[hidden] {
+  display: none;
+}
+
+.verse-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.6vw, 1.5rem);
+  line-height: 2;
+  color: var(--accent);
+}
+
+.verse-ref {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 /* Modal Actions */
@@ -616,6 +646,6 @@ html[data-theme="quran-dark"] .index-card:focus-visible .index-number {
   }
 
   .flip-card {
-    min-height: 390px;
+    min-height: 480px;
   }
 }
