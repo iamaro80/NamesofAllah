@@ -380,12 +380,13 @@ html[data-theme="quran-dark"] .index-card:focus-visible .index-number {
   z-index: 50;
   background: var(--backdrop);
   backdrop-filter: blur(6px);
-  display: grid;
-  place-items: center;
+  display: flex;
   padding: 1rem;
+  overflow-y: auto;
 }
 
 .modal-shell {
+  margin: auto;
   width: min(560px, 100%);
   display: flex;
   flex-direction: column;
@@ -433,8 +434,8 @@ html[data-theme="quran-dark"] .index-card:focus-visible .index-number {
 
 .flip-card {
   position: relative;
+  display: grid;
   width: 100%;
-  min-height: 460px;
   transform-style: preserve-3d;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
@@ -446,8 +447,9 @@ html[data-theme="quran-dark"] .index-card:focus-visible .index-number {
 }
 
 .card-face {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   border-radius: 24px;
@@ -474,11 +476,9 @@ html[data-theme="quran-dark"] .index-card:focus-visible .index-number {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: safe center;
+  justify-content: center;
   text-align: center;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--gold) transparent;
+  min-height: 340px;
 }
 
 .corner {
@@ -646,6 +646,5 @@ html[data-theme="quran-dark"] .index-card:focus-visible .index-number {
   }
 
   .flip-card {
-    min-height: 480px;
   }
 }
